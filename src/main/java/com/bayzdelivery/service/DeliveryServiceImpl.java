@@ -12,6 +12,7 @@ import com.bayzdelivery.model.enums.PersonType;
 import com.bayzdelivery.repositories.DeliveryRepository;
 import com.bayzdelivery.repositories.OrderRepository;
 import com.bayzdelivery.repositories.PersonRepository;
+import com.bayzdelivery.utils.ValidationUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -88,7 +89,7 @@ public class DeliveryServiceImpl implements DeliveryService {
         Optional<Person> deliveryManOptional = personRepository.findById(deliveryManId);
         Optional<Delivery> deliveryOptional = deliveryRepository.findByOrderId(orderId);
 
-        Delivery delivery = checkIfDeliveryIsOnProcess(deliveryOptional, deliveryManOptional);
+        Delivery delivery = ValidationUtils.checkIfDeliveryIsOnProcess(deliveryOptional, deliveryManOptional);
 
         Order order = delivery.getOrder();
         if (order.getOrderStatus() == OrderStatus.DELIVERED) {
@@ -102,25 +103,6 @@ public class DeliveryServiceImpl implements DeliveryService {
 
         orderRepository.save(order);
         return deliveryRepository.save(delivery);
-    }
-
-    private static Delivery checkIfDeliveryIsOnProcess(Optional<Delivery> deliveryOptional, Optional<Person> deliveryManOptional) {
-        if (deliveryOptional.isEmpty()) {
-            throw new DeliveryException("Invalid delivery", HttpStatus.BAD_REQUEST);
-        }
-        if (deliveryManOptional.isEmpty()) {
-            throw new PersonException("Invalid delivery man", HttpStatus.BAD_REQUEST);
-        }
-        Person deliveryMan = deliveryManOptional.get();
-        Delivery delivery = deliveryOptional.get();
-
-        if (deliveryMan.getPersonType() != PersonType.DELIVERY_MAN) {
-            throw new PersonException("Person is not a delivery man", HttpStatus.FORBIDDEN);
-        }
-        if (!deliveryMan.getId().equals(delivery.getDeliveryMan().getId())) {
-            throw new DeliveryException("Delivery man does not match the assigned delivery man", HttpStatus.FORBIDDEN);
-        }
-        return delivery;
     }
 
     @Override

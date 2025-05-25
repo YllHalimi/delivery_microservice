@@ -8,6 +8,7 @@ import com.bayzdelivery.exceptions.PersonException;
 import com.bayzdelivery.model.enums.PersonType;
 import com.bayzdelivery.repositories.PersonRepository;
 import com.bayzdelivery.model.Person;
+import com.bayzdelivery.utils.ValidationUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -31,7 +32,7 @@ public class PersonServiceImpl implements PersonService {
 
     public Person save(Person p) {
         if (p.getEmail() == null || p.getEmail().isBlank() ||
-                p.getPersonType() == null || !isValidRole(p.getPersonType()) ||
+                p.getPersonType() == null || !ValidationUtils.isValidRole(p.getPersonType()) ||
                 p.getRegistrationNumber() == null || p.getRegistrationNumber().isBlank()) {
             throw new PersonException("Email, type, and registration number are required", HttpStatus.BAD_REQUEST);
         }
@@ -41,15 +42,6 @@ public class PersonServiceImpl implements PersonService {
 
         LOG.info("person with registration number: {} is created", p.getRegistrationNumber());
         return personRepository.save(p);
-    }
-
-    private boolean isValidRole(PersonType role) {
-        for (PersonType validRole : PersonType.values()) {
-            if (validRole == role) {
-                return true;
-            }
-        }
-        return false;
     }
 
     @Override
