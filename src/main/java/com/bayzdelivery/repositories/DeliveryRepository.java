@@ -12,6 +12,7 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.data.rest.core.annotation.RestResource;
 
 import java.time.Instant;
+import java.util.List;
 import java.util.Optional;
 
 @RestResource(exported = false)
@@ -51,4 +52,10 @@ public interface DeliveryRepository extends CrudRepository<Delivery, Long> {
             " where o.order_status = 'DELIVERED' " +
             " AND d.end_time BETWEEN :start_time AND :end_time")
     Double findOverallAverageCommission(@Param("start_time") Instant startTime, @Param("end_time") Instant endTime);
+
+    @Query(nativeQuery = true, value = "SELECT * " +
+            "    FROM delivery " +
+            "    WHERE end_time IS NULL " +
+            "      AND start_time <= :delayed_time")
+    List<Delivery> findDelayedDeliveries(@Param("delayed_time") Instant delayedTime);
 }

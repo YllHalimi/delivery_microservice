@@ -19,4 +19,6 @@ public interface DeliveryService {
 
     DeliveryCommissionOverview getDeliveryCommissionOverview(Instant startTime, Instant endTime);
 
+    List<Delivery> findDelayedDeliveries(Instant delayedTime);
+
 }

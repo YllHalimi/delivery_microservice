@@ -154,6 +154,10 @@ public class DeliveryServiceImpl implements DeliveryService {
         return top3DeliveryMans;
     }
 
+    @Override
+    public List<Delivery> findDelayedDeliveries(Instant delayedTime) {
+        return deliveryRepository.findDelayedDeliveries(delayedTime);
+    }
 
     @Override
     public Delivery save(Delivery delivery) {
