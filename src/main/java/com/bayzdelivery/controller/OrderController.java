@@ -6,6 +6,8 @@ import com.bayzdelivery.model.dto.OrderRequest;
 import com.bayzdelivery.model.enums.OrderStatus;
 import com.bayzdelivery.service.OrderService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -33,7 +35,7 @@ public class OrderController {
     }
 
     @GetMapping()
-    public ResponseEntity<List<Order>> getOrdersByStatus(@RequestParam(name = "status") String status) {
+    public ResponseEntity<Page<Order>> getOrdersByStatus(@RequestParam(name = "status") String status, Pageable pageable) {
         OrderStatus orderStatus;
         if (status == null || status.isBlank()) {
             orderStatus = OrderStatus.N_A;
@@ -45,7 +47,7 @@ public class OrderController {
             }
         }
 
-        List<Order> orders = orderService.getOrdersByStatus(orderStatus);
+        Page<Order> orders = orderService.getOrdersByStatus(orderStatus, pageable);
         return ResponseEntity.ok(orders);
     }
 }

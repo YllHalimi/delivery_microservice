@@ -11,6 +11,8 @@ import com.bayzdelivery.repositories.PersonRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -53,12 +55,12 @@ public class OrderServiceImpl implements OrderService {
     }
 
     @Override
-    public List<Order> getOrdersByStatus(OrderStatus status) {
-        List<Order> orders;
+    public Page<Order> getOrdersByStatus(OrderStatus status, Pageable pageable) {
+        Page<Order> orders;
         if (status == OrderStatus.N_A) {
-            orders = (List<Order>) orderRepository.findAll();
+            orders = orderRepository.findAll(pageable);
         } else {
-            orders = orderRepository.findOrdersByOrderStatus(status);
+            orders = orderRepository.findOrdersByOrderStatus(status, pageable);
         }
         return orders;
     }
