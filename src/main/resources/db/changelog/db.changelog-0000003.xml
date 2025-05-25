@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.24.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+    <changeSet id="1747835238811-2_add_commission_column" author="yll">
+        <addColumn tableName="delivery">
+            <column name="commission" type="DOUBLE"/>
+        </addColumn>
+        <addNotNullConstraint columnDataType="DOUBLE" columnName="commission" tableName="delivery" validate="true"/>
+    </changeSet>
+    <changeSet id="1747835238811-3_change_data_type_of_distance_column" author="yll">
+        <preConditions onFail="MARK_RAN">
+            <tableExists tableName="delivery"/>
+            <columnExists tableName="delivery" columnName="distance"/>
+        </preConditions>
+
+        <modifyDataType
+                tableName="delivery"
+                columnName="distance"
+                newDataType="DOUBLE PRECISION"/>
+
+        <addNotNullConstraint columnDataType="DOUBLE" columnName="distance" tableName="delivery" validate="true"/>
+    </changeSet>
+    <changeSet id="1747835238811-4_change_data_type_of_price_column" author="yll">
+        <preConditions onFail="MARK_RAN">
+            <tableExists tableName="delivery"/>
+            <columnExists tableName="delivery" columnName="price"/>
+        </preConditions>
+
+        <modifyDataType
+                tableName="delivery"
+                columnName="price"
+                newDataType="DOUBLE PRECISION"/>
+
+        <addNotNullConstraint columnDataType="DOUBLE" columnName="price" tableName="delivery" validate="true"/>
+    </changeSet>
+    <changeSet id="1747835238811-5_add_not_null_constraint_to_start_time_column" author="yll">
+        <addNotNullConstraint columnDataType="DATETIME" columnName="start_time" tableName="delivery" validate="true"/>
+    </changeSet>
+</databaseChangeLog>

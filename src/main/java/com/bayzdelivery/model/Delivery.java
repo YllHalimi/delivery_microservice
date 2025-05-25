@@ -2,6 +2,8 @@ package com.bayzdelivery.model;
 
 import java.io.Serializable;
 import java.time.Instant;
+import java.util.Objects;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -11,6 +13,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 
 @Entity
 @Table(name = "delivery")
@@ -26,18 +29,23 @@ public class Delivery implements Serializable{
   @Column(name = "start_time")
   Instant startTime;
 
-  @NotNull
   @Column(name = "end_time")
   Instant endTime;
 
+  @Positive
+  @NotNull
   @Column(name = "distance")
-  Long distance;
+  Double distance;
 
+  @Positive
+  @NotNull
   @Column(name = "price")
-  Long price;
+  Double price;
 
-  @Column(name = "comission")
-  Long comission;
+  @Positive
+  @NotNull
+  @Column(name = "commission")
+  Double commission;
 
   @ManyToOne
   @JoinColumn(name = "delivery_man_id", referencedColumnName = "id")
@@ -71,28 +79,28 @@ public class Delivery implements Serializable{
     this.endTime = endTime;
   }
 
-  public Long getDistance() {
+  public Double getDistance() {
     return distance;
   }
 
-  public void setDistance(Long distance) {
+  public void setDistance(Double distance) {
     this.distance = distance;
   }
 
-  public Long getPrice() {
+  public Double getPrice() {
     return price;
   }
 
-  public void setPrice(Long price) {
+  public void setPrice(Double price) {
     this.price = price;
   }
 
-  public Long getComission() {
-    return comission;
+  public Double getCommission() {
+    return commission;
   }
 
-  public void setComission(Long comission) {
-    this.comission = comission;
+  public void setCommission(Double commission) {
+    this.commission = commission;
   }
 
   public Person getDeliveryMan() {
@@ -111,68 +119,20 @@ public class Delivery implements Serializable{
     this.customer = customer;
   }
 
-
+  @Override
+  public boolean equals(Object o) {
+    if (o == null || getClass() != o.getClass()) return false;
+    Delivery delivery = (Delivery) o;
+    return Objects.equals(id, delivery.id) && Objects.equals(startTime, delivery.startTime) && Objects.equals(endTime, delivery.endTime) && Objects.equals(distance, delivery.distance) && Objects.equals(price, delivery.price) && Objects.equals(commission, delivery.commission) && Objects.equals(deliveryMan, delivery.deliveryMan) && Objects.equals(customer, delivery.customer);
+  }
 
   @Override
   public int hashCode() {
-    final int prime = 31;
-    int result = 1;
-    result = prime * result + ((distance == null) ? 0 : distance.hashCode());
-    result = prime * result + ((deliveryMan == null) ? 0 : deliveryMan.hashCode());
-    result = prime * result + ((endTime == null) ? 0 : endTime.hashCode());
-    result = prime * result + ((id == null) ? 0 : id.hashCode());
-    result = prime * result + ((customer == null) ? 0 : customer.hashCode());
-    result = prime * result + ((startTime == null) ? 0 : startTime.hashCode());
-    return result;
+    return Objects.hash(id, startTime, endTime, distance, price, commission, deliveryMan, customer);
   }
 
   @Override
-  public boolean equals(Object obj) {
-    if (this == obj)
-      return true;
-    if (obj == null)
-      return false;
-    if (getClass() != obj.getClass())
-      return false;
-    Delivery other = (Delivery) obj;
-    if (distance == null) {
-      if (other.distance != null)
-        return false;
-    } else if (!distance.equals(other.distance))
-      return false;
-    if (deliveryMan == null) {
-      if (other.deliveryMan != null)
-        return false;
-    } else if (!deliveryMan.equals(other.deliveryMan))
-      return false;
-    if (endTime == null) {
-      if (other.endTime != null)
-        return false;
-    } else if (!endTime.equals(other.endTime))
-      return false;
-    if (id == null) {
-      if (other.id != null)
-        return false;
-    } else if (!id.equals(other.id))
-      return false;
-    if (customer == null) {
-      if (other.customer != null)
-        return false;
-    } else if (!customer.equals(other.customer))
-      return false;
-    if (startTime == null) {
-      if (other.startTime != null)
-        return false;
-    } else if (!startTime.equals(other.startTime))
-      return false;
-    return true;
-  }
-
-  @Override
-  public String toString() {
-    return "Delivery [id=" + id + ", startTime=" + startTime + ", endTime=" + endTime + ", distance=" + distance + ", deliveryMan=" + deliveryMan + ", customer=" + customer + "]";
-  }
-
-
-
+    public String toString() {
+        return "Delivery [id=" + id + ", startTime=" + startTime + ", endTime=" + endTime + ", distance=" + distance + ", price=" + price + ", commission=" + commission + ", deliveryMan=" + deliveryMan + ", customer=" + customer + "]";
+    }
 }
