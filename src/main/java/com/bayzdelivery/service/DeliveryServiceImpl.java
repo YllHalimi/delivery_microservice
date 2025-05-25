@@ -107,7 +107,6 @@ public class DeliveryServiceImpl implements DeliveryService {
 
         LOG.info("Delivery with orderId: {}, and deliveryManId: {} is delivered", orderId, deliveryManId);
 
-        orderRepository.save(order);
         return deliveryRepository.save(delivery);
     }
 
