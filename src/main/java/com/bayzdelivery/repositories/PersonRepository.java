@@ -8,4 +8,7 @@ import com.bayzdelivery.model.Person;
 @RestResource(exported=false)
 public interface PersonRepository extends CrudRepository<Person, Long>, PagingAndSortingRepository<Person, Long> {
 
+    boolean existsByEmail(String email);
+
+    boolean existsByEmailAndRegistrationNumber(String email, String registrationNumber);
 }

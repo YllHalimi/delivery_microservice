@@ -1,5 +1,9 @@
 package com.bayzdelivery.service;
 
+import com.bayzdelivery.exceptions.DeliveryException;
+import com.bayzdelivery.exceptions.GlobalExceptionHandler;
+import com.bayzdelivery.exceptions.OrderException;
+import com.bayzdelivery.exceptions.PersonException;
 import com.bayzdelivery.model.Delivery;
 import com.bayzdelivery.model.Order;
 import com.bayzdelivery.model.Person;
@@ -8,7 +12,10 @@ import com.bayzdelivery.model.enums.PersonType;
 import com.bayzdelivery.repositories.DeliveryRepository;
 import com.bayzdelivery.repositories.OrderRepository;
 import com.bayzdelivery.repositories.PersonRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -17,6 +24,8 @@ import java.util.Optional;
 
 @Service
 public class DeliveryServiceImpl implements DeliveryService {
+
+    private static final Logger LOG = LoggerFactory.getLogger(DeliveryServiceImpl.class);
 
     @Autowired
     private DeliveryRepository deliveryRepository;
@@ -33,12 +42,15 @@ public class DeliveryServiceImpl implements DeliveryService {
         Optional<Person> deliverymanOptional = personRepository.findById(deliveryManId);
         Optional<Order> orderOptional = orderRepository.findById(orderId);
 
-        if (deliverymanOptional.isEmpty() || deliverymanOptional.get().getPersonType() != PersonType.DELIVERY_MAN) {
-            throw new IllegalArgumentException("Invalid delivery man");
+        if (deliverymanOptional.isEmpty()){
+            throw new PersonException("Invalid delivery man", HttpStatus.BAD_REQUEST);
+        }
+        if(deliverymanOptional.get().getPersonType() != PersonType.DELIVERY_MAN){
+            throw new PersonException("Person is not a delivery man", HttpStatus.FORBIDDEN);
         }
 
         if (orderOptional.isEmpty()) {
-            throw new IllegalArgumentException("Invalid order");
+            throw new OrderException("Invalid order", HttpStatus.BAD_REQUEST);
         }
 
         Person deliveryMan = deliverymanOptional.get();
@@ -47,12 +59,12 @@ public class DeliveryServiceImpl implements DeliveryService {
         Optional<Delivery> activeDelivery = deliveryRepository.hasActiveDeliveryForDeliveryMan(
                 deliveryMan, startTime);
         if (activeDelivery.isPresent()) {
-            throw new IllegalStateException("Delivery man is already assigned to an active delivery");
+            throw new DeliveryException("Delivery man is already assigned to an active delivery", HttpStatus.CONFLICT);
         }
 
         boolean orderDelivered = deliveryRepository.existsByOrder(order);
         if (orderDelivered) {
-            throw new IllegalStateException("Order is picked up");
+            throw new OrderException("Order is already picked up", HttpStatus.CONFLICT);
         }
 
         Double commission = order.getPrice() * 0.05 + distance * 0.5;
@@ -64,6 +76,8 @@ public class DeliveryServiceImpl implements DeliveryService {
         delivery.setDistance(distance);
         delivery.setCommission(commission);
         delivery.setStartTime(startTime);
+
+        LOG.info("Delivery with orderId: {}, and deliveryManId: {} is on process", orderId, deliveryManId);
 
         return deliveryRepository.save(delivery);
     }
@@ -78,31 +92,33 @@ public class DeliveryServiceImpl implements DeliveryService {
 
         Order order = delivery.getOrder();
         if (order.getOrderStatus() == OrderStatus.DELIVERED) {
-            throw new IllegalStateException("Order is already completed");
+            throw new OrderException("Order is already completed", HttpStatus.CONFLICT);
         }
         order.setOrderStatus(OrderStatus.DELIVERED);
-
         delivery.setEndTime(Instant.now());
         delivery.setOrder(order);
+
+        LOG.info("Delivery with orderId: {}, and deliveryManId: {} is delivered", orderId, deliveryManId);
+
         orderRepository.save(order);
         return deliveryRepository.save(delivery);
     }
 
     private static Delivery checkIfDeliveryIsOnProcess(Optional<Delivery> deliveryOptional, Optional<Person> deliveryManOptional) {
         if (deliveryOptional.isEmpty()) {
-            throw new IllegalArgumentException("Invalid delivery");
+            throw new DeliveryException("Invalid delivery", HttpStatus.BAD_REQUEST);
         }
         if (deliveryManOptional.isEmpty()) {
-            throw new IllegalArgumentException("Invalid delivery man");
+            throw new PersonException("Invalid delivery man", HttpStatus.BAD_REQUEST);
         }
         Person deliveryMan = deliveryManOptional.get();
         Delivery delivery = deliveryOptional.get();
 
         if (deliveryMan.getPersonType() != PersonType.DELIVERY_MAN) {
-            throw new IllegalArgumentException("Person is not a delivery man");
+            throw new PersonException("Person is not a delivery man", HttpStatus.FORBIDDEN);
         }
         if (!deliveryMan.getId().equals(delivery.getDeliveryMan().getId())) {
-            throw new IllegalArgumentException("Delivery man does not match the assigned delivery man");
+            throw new DeliveryException("Delivery man does not match the assigned delivery man", HttpStatus.FORBIDDEN);
         }
         return delivery;
     }

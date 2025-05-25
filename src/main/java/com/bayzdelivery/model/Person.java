@@ -11,27 +11,29 @@ import jakarta.validation.constraints.NotNull;
 
 @Entity
 @Table(name = "person")
-public class Person implements Serializable{
+public class Person implements Serializable {
 
-  private static final long serialVersionUID = 432154291451321L;
+    private static final long serialVersionUID = 432154291451321L;
 
-  public Person() {}
+    public Person() {
+    }
 
-  @Id
-  @GeneratedValue(strategy = GenerationType.IDENTITY)
-  Long id;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    Long id;
 
-  @NotBlank
-  @Column(name = "name")
-  String name;
+    @NotBlank
+    @Column(name = "name")
+    String name;
 
-  @NotNull
-  @Email
-  @Column(name = "email", unique = true)
-  String email;
+    @NotNull
+    @Email
+    @Column(name = "email", unique = true)
+    String email;
 
-  @Column(name = "registration_number", unique = true)
-  String registrationNumber;
+    @NotNull
+    @Column(name = "registration_number", unique = true)
+    String registrationNumber;
 
     @NotNull
     @Enumerated(EnumType.STRING)
@@ -42,33 +44,33 @@ public class Person implements Serializable{
         return id;
     }
 
-  public void setId(Long id) {
-    this.id = id;
-  }
+    public void setId(Long id) {
+        this.id = id;
+    }
 
-  public String getName() {
-    return name;
-  }
+    public String getName() {
+        return name;
+    }
 
-  public void setName(String name) {
-    this.name = name;
-  }
+    public void setName(String name) {
+        this.name = name;
+    }
 
-  public String getEmail() {
-    return email;
-  }
+    public String getEmail() {
+        return email;
+    }
 
-  public void setEmail(String email) {
-    this.email = email;
-  }
+    public void setEmail(String email) {
+        this.email = email;
+    }
 
-  public String getRegistrationNumber() {
-    return registrationNumber;
-  }
+    public String getRegistrationNumber() {
+        return registrationNumber;
+    }
 
-  public void setRegistrationNumber(String registrationNumber) {
-    this.registrationNumber = registrationNumber;
-  }
+    public void setRegistrationNumber(String registrationNumber) {
+        this.registrationNumber = registrationNumber;
+    }
 
     public PersonType getPersonType() {
         return personType;

@@ -15,11 +15,34 @@ public class GlobalExceptionHandler {
 
   private static final Logger LOG = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
+  @ExceptionHandler(PersonException.class)
+  public ResponseEntity<AbstractMap.SimpleEntry<String, String>> handlePersonException(PersonException exception) {
+    LOG.error("Person error: ", exception);
+    AbstractMap.SimpleEntry<String, String> response =
+            new AbstractMap.SimpleEntry<>("message", exception.getMessage());
+    return ResponseEntity.status(exception.getStatus()).body(response);
+  }
+
+  @ExceptionHandler(DeliveryException.class)
+  public ResponseEntity<AbstractMap.SimpleEntry<String, String>> handleDeliveryException(DeliveryException exception) {
+    LOG.error("Delivery error: ", exception);
+    AbstractMap.SimpleEntry<String, String> response =
+            new AbstractMap.SimpleEntry<>("message", exception.getMessage());
+    return ResponseEntity.status(exception.getStatus()).body(response);
+  }
+
+  @ExceptionHandler(OrderException.class)
+  public ResponseEntity<AbstractMap.SimpleEntry<String, String>> handleOrderException(OrderException exception) {
+    LOG.error("Order error: ", exception);
+    AbstractMap.SimpleEntry<String, String> response =
+            new AbstractMap.SimpleEntry<>("message", exception.getMessage());
+    return ResponseEntity.status(exception.getStatus()).body(response);
+  }
   @ExceptionHandler
   public ResponseEntity<AbstractMap.SimpleEntry<String, String>> handle(Exception exception) {
     LOG.error("Request could not be processed: ", exception);
     AbstractMap.SimpleEntry<String, String> response =
-        new AbstractMap.SimpleEntry<>("message", "Request could not be processed");
+        new AbstractMap.SimpleEntry<>("message", exception.getMessage());
     return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
   }
 }
