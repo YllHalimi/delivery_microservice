@@ -1,13 +1,12 @@
 package com.bayzdelivery.model;
 
 import java.io.Serializable;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import java.util.Objects;
+
+import com.bayzdelivery.model.enums.PersonType;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
 @Entity
@@ -22,20 +21,26 @@ public class Person implements Serializable{
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   Long id;
 
+  @NotBlank
   @Column(name = "name")
   String name;
 
   @NotNull
   @Email
-  @Column(name = "email")
+  @Column(name = "email", unique = true)
   String email;
 
-  @Column(name = "registration_number")
+  @Column(name = "registration_number", unique = true)
   String registrationNumber;
 
-  public Long getId() {
-    return id;
-  }
+    @NotNull
+    @Enumerated(EnumType.STRING)
+    @Column(name = "person_type", nullable = false)
+    private PersonType personType;
+
+    public Long getId() {
+        return id;
+    }
 
   public void setId(Long id) {
     this.id = id;
@@ -65,55 +70,35 @@ public class Person implements Serializable{
     this.registrationNumber = registrationNumber;
   }
 
-  @Override
-  public int hashCode() {
-    final int prime = 31;
-    int result = 1;
-    result = prime * result + ((email == null) ? 0 : email.hashCode());
-    result = prime * result + ((id == null) ? 0 : id.hashCode());
-    result = prime * result + ((name == null) ? 0 : name.hashCode());
-    result = prime * result + ((registrationNumber == null) ? 0 : registrationNumber.hashCode());
-    return result;
-  }
+    public PersonType getPersonType() {
+        return personType;
+    }
 
-  @Override
-  public boolean equals(Object obj) {
-    if (this == obj)
-      return true;
-    if (obj == null)
-      return false;
-    if (getClass() != obj.getClass())
-      return false;
-    Person other = (Person) obj;
-    if (email == null) {
-      if (other.email != null)
-        return false;
-    } else if (!email.equals(other.email))
-      return false;
-    if (id == null) {
-      if (other.id != null)
-        return false;
-    } else if (!id.equals(other.id))
-      return false;
-    if (name == null) {
-      if (other.name != null)
-        return false;
-    } else if (!name.equals(other.name))
-      return false;
-    if (registrationNumber == null) {
-      if (other.registrationNumber != null)
-        return false;
-    } else if (!registrationNumber.equals(other.registrationNumber))
-      return false;
-    return true;
-  }
+    public void setPersonType(PersonType personType) {
+        this.personType = personType;
+    }
 
-  @Override
-  public String toString() {
-    return "Person [id=" + id + ", name=" + name + ", email=" + email + ", registrationNumber=" + registrationNumber + "]";
-  }
+    @Override
+    public int hashCode() {
+        final int prime = 31;
+        int result = 1;
+        result = prime * result + ((email == null) ? 0 : email.hashCode());
+        result = prime * result + ((id == null) ? 0 : id.hashCode());
+        result = prime * result + ((name == null) ? 0 : name.hashCode());
+        result = prime * result + ((registrationNumber == null) ? 0 : registrationNumber.hashCode());
+        result = prime * result + ((personType == null) ? 0 : personType.hashCode());
+        return result;
+    }
 
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Person person = (Person) o;
+        return Objects.equals(id, person.id) && Objects.equals(name, person.name) && Objects.equals(email, person.email) && Objects.equals(registrationNumber, person.registrationNumber) && personType == person.personType;
+    }
 
-
-
+    @Override
+    public String toString() {
+        return "Person [id=" + id + ", name=" + name + ", email=" + email + ", registrationNumber=" + registrationNumber + ", personType=" + personType + "]";
+    }
 }

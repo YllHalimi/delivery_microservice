@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.24.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+
+    <changeSet id="1747832877381-2_add_person_type_column" author="yll">
+        <addColumn tableName="person">
+            <column name="person_type" type="VARCHAR(50)"/>
+        </addColumn>
+        <addNotNullConstraint columnName="person_type" tableName="person"/>
+    </changeSet>
+
+    <changeSet id="1747832877381-1_add_constraints_to_other_columns" author="yll">
+        <addUniqueConstraint columnNames="registration_number" constraintName="uc_person_registration_number" tableName="person"/>
+        <addUniqueConstraint columnNames="email" constraintName="uc_person_email" tableName="person"/>
+        <addNotNullConstraint columnDataType="VARCHAR(255)" columnName="email" tableName="person" validate="true"/>
+    </changeSet>
+
+</databaseChangeLog>
