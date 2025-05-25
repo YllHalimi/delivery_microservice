@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="
+       http://www.liquibase.org/xml/ns/dbchangelog
+       http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <changeSet id="174808479968-1_insert-15-pending-deliveries-updated" author="yll">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*) FROM delivery
+            </sqlCheck>
+        </preConditions>
+        <comment>Insert 15 pending deliveries and update order_status to ON_PROCESS</comment>
+        <insert tableName="delivery">
+            <column name="start_time" value="2025-05-25T15:09:06.350512Z"/>
+            <column name="end_time" valueComputed="NULL"/>
+            <column name="distance" value="9.6"/>
+            <column name="commission" value="7.2"/>
+            <column name="delivery_man_id" value="87"/>
+            <column name="order_id" value="310"/>
+        </insert>
+        <insert tableName="delivery">
+            <column name="start_time" value="2025-05-25T15:09:06.350537Z"/>
+            <column name="end_time" valueComputed="NULL"/>
+            <column name="distance" value="5.75"/>
+            <column name="commission" value="4.31"/>
+            <column name="delivery_man_id" value="97"/>
+            <column name="order_id" value="44"/>
+        </insert>
+        <insert tableName="delivery">
+            <column name="start_time" value="2025-05-25T15:09:06.350544Z"/>
+            <column name="end_time" valueComputed="NULL"/>
+            <column name="distance" value="4.41"/>
+            <column name="commission" value="3.31"/>
+            <column name="delivery_man_id" value="90"/>
+            <column name="order_id" value="11"/>
+        </insert>
+        <insert tableName="delivery">
+            <column name="start_time" value="2025-05-25T15:09:06.350550Z"/>
+            <column name="end_time" valueComputed="NULL"/>
+            <column name="distance" value="5.82"/>
+            <column name="commission" value="4.37"/>
+            <column name="delivery_man_id" value="98"/>
+            <column name="order_id" value="6"/>
+        </insert>
+        <insert tableName="delivery">
+            <column name="start_time" value="2025-05-25T15:09:06.350556Z"/>
+            <column name="end_time" valueComputed="NULL"/>
+            <column name="distance" value="3.67"/>
+            <column name="commission" value="2.75"/>
+            <column name="delivery_man_id" value="94"/>
+            <column name="order_id" value="142"/>
+        </insert>
+        <insert tableName="delivery">
+            <column name="start_time" value="2025-05-25T15:09:06.350561Z"/>
+            <column name="end_time" valueComputed="NULL"/>
+            <column name="distance" value="9.7"/>
+            <column name="commission" value="7.27"/>
+            <column name="delivery_man_id" value="89"/>
+            <column name="order_id" value="38"/>
+        </insert>
+        <insert tableName="delivery">
+            <column name="start_time" value="2025-05-25T15:09:06.350567Z"/>
+            <column name="end_time" valueComputed="NULL"/>
+            <column name="distance" value="5.74"/>
+            <column name="commission" value="4.3"/>
+            <column name="delivery_man_id" value="100"/>
+            <column name="order_id" value="101"/>
+        </insert>
+        <insert tableName="delivery">
+            <column name="start_time" value="2025-05-25T15:09:06.350574Z"/>
+            <column name="end_time" valueComputed="NULL"/>
+            <column name="distance" value="6.77"/>
+            <column name="commission" value="5.08"/>
+            <column name="delivery_man_id" value="92"/>
+            <column name="order_id" value="37"/>
+        </insert>
+        <insert tableName="delivery">
+            <column name="start_time" value="2025-05-25T15:09:06.350582Z"/>
+            <column name="end_time" valueComputed="NULL"/>
+            <column name="distance" value="6.71"/>
+            <column name="commission" value="5.03"/>
+            <column name="delivery_man_id" value="99"/>
+            <column name="order_id" value="344"/>
+        </insert>
+        <insert tableName="delivery">
+            <column name="start_time" value="2025-05-25T15:09:06.350588Z"/>
+            <column name="end_time" valueComputed="NULL"/>
+            <column name="distance" value="7.6"/>
+            <column name="commission" value="5.7"/>
+            <column name="delivery_man_id" value="96"/>
+            <column name="order_id" value="225"/>
+        </insert>
+        <insert tableName="delivery">
+            <column name="start_time" value="2025-05-25T15:09:06.350593Z"/>
+            <column name="end_time" valueComputed="NULL"/>
+            <column name="distance" value="5.89"/>
+            <column name="commission" value="4.42"/>
+            <column name="delivery_man_id" value="95"/>
+            <column name="order_id" value="282"/>
+        </insert>
+        <insert tableName="delivery">
+            <column name="start_time" value="2025-05-25T15:09:06.350598Z"/>
+            <column name="end_time" valueComputed="NULL"/>
+            <column name="distance" value="6.09"/>
+            <column name="commission" value="4.57"/>
+            <column name="delivery_man_id" value="93"/>
+            <column name="order_id" value="297"/>
+        </insert>
+        <insert tableName="delivery">
+            <column name="start_time" value="2025-05-25T15:09:06.350603Z"/>
+            <column name="end_time" valueComputed="NULL"/>
+            <column name="distance" value="7.11"/>
+            <column name="commission" value="5.33"/>
+            <column name="delivery_man_id" value="91"/>
+            <column name="order_id" value="57"/>
+        </insert>
+        <insert tableName="delivery">
+            <column name="start_time" value="2025-05-25T15:09:06.350608Z"/>
+            <column name="end_time" valueComputed="NULL"/>
+            <column name="distance" value="4.23"/>
+            <column name="commission" value="3.17"/>
+            <column name="delivery_man_id" value="88"/>
+            <column name="order_id" value="345"/>
+        </insert>
+        <insert tableName="delivery">
+            <column name="start_time" value="2025-05-25T15:09:06.350613Z"/>
+            <column name="end_time" valueComputed="NULL"/>
+            <column name="distance" value="1.87"/>
+            <column name="commission" value="1.4"/>
+            <column name="delivery_man_id" value="86"/>
+            <column name="order_id" value="69"/>
+        </insert>
+        <update tableName="order">
+            <column name="order_status" value="ON_PROCESS"/>
+            <where>id = 310</where>
+        </update>
+        <update tableName="order">
+            <column name="order_status" value="ON_PROCESS"/>
+            <where>id = 44</where>
+        </update>
+        <update tableName="order">
+            <column name="order_status" value="ON_PROCESS"/>
+            <where>id = 11</where>
+        </update>
+        <update tableName="order">
+            <column name="order_status" value="ON_PROCESS"/>
+            <where>id = 6</where>
+        </update>
+        <update tableName="order">
+            <column name="order_status" value="ON_PROCESS"/>
+            <where>id = 142</where>
+        </update>
+        <update tableName="order">
+            <column name="order_status" value="ON_PROCESS"/>
+            <where>id = 38</where>
+        </update>
+        <update tableName="order">
+            <column name="order_status" value="ON_PROCESS"/>
+            <where>id = 101</where>
+        </update>
+        <update tableName="order">
+            <column name="order_status" value="ON_PROCESS"/>
+            <where>id = 37</where>
+        </update>
+        <update tableName="order">
+            <column name="order_status" value="ON_PROCESS"/>
+            <where>id = 344</where>
+        </update>
+        <update tableName="order">
+            <column name="order_status" value="ON_PROCESS"/>
+            <where>id = 225</where>
+        </update>
+        <update tableName="order">
+            <column name="order_status" value="ON_PROCESS"/>
+            <where>id = 282</where>
+        </update>
+        <update tableName="order">
+            <column name="order_status" value="ON_PROCESS"/>
+            <where>id = 297</where>
+        </update>
+        <update tableName="order">
+            <column name="order_status" value="ON_PROCESS"/>
+            <where>id = 57</where>
+        </update>
+        <update tableName="order">
+            <column name="order_status" value="ON_PROCESS"/>
+            <where>id = 345</where>
+        </update>
+        <update tableName="order">
+            <column name="order_status" value="ON_PROCESS"/>
+            <where>id = 69</where>
+        </update>
+    </changeSet>
+</databaseChangeLog>

@@ -1,0 +1,617 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="
+       http://www.liquibase.org/xml/ns/dbchangelog
+       http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <changeSet id="1748084183468-1_insert_100_records_in_person_table" author="yll">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*) FROM person
+            </sqlCheck>
+        </preConditions>
+        <comment>Insert 100 dummy Person records - 85 CUSTOMERS, 15 DELIVERYMAN</comment>
+        <insert tableName="person">
+            <column name="name" value="Zane Johnson"/>
+            <column name="email" value="zane.johnson@example.com"/>
+            <column name="registration_number" value="REG0001"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Quinn Wright"/>
+            <column name="email" value="quinn.wright@example.com"/>
+            <column name="registration_number" value="REG0002"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Ralph Anderson"/>
+            <column name="email" value="ralph.anderson@example.com"/>
+            <column name="registration_number" value="REG0003"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Leo Thompson"/>
+            <column name="email" value="leo.thompson@example.com"/>
+            <column name="registration_number" value="REG0004"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Henry Thompson"/>
+            <column name="email" value="henry.thompson@example.com"/>
+            <column name="registration_number" value="REG0005"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Yara Thomas"/>
+            <column name="email" value="yara.thomas@example.com"/>
+            <column name="registration_number" value="REG0006"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Uma Lewis"/>
+            <column name="email" value="uma.lewis@example.com"/>
+            <column name="registration_number" value="REG0007"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Paul Young"/>
+            <column name="email" value="paul.young@example.com"/>
+            <column name="registration_number" value="REG0008"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Xenia Garcia"/>
+            <column name="email" value="xenia.garcia@example.com"/>
+            <column name="registration_number" value="REG0009"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Kate Allen"/>
+            <column name="email" value="kate.allen@example.com"/>
+            <column name="registration_number" value="REG0010"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Yara Taylor"/>
+            <column name="email" value="yara.taylor@example.com"/>
+            <column name="registration_number" value="REG0011"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Opal Robinson"/>
+            <column name="email" value="opal.robinson@example.com"/>
+            <column name="registration_number" value="REG0012"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Xander Lee"/>
+            <column name="email" value="xander.lee@example.com"/>
+            <column name="registration_number" value="REG0013"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Willow White"/>
+            <column name="email" value="willow.white@example.com"/>
+            <column name="registration_number" value="REG0014"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Elena Taylor"/>
+            <column name="email" value="elena.taylor@example.com"/>
+            <column name="registration_number" value="REG0015"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Willow Smith"/>
+            <column name="email" value="willow.smith@example.com"/>
+            <column name="registration_number" value="REG0016"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Nathan Jackson"/>
+            <column name="email" value="nathan.jackson@example.com"/>
+            <column name="registration_number" value="REG0017"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Olivia Brown"/>
+            <column name="email" value="olivia.brown@example.com"/>
+            <column name="registration_number" value="REG0018"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Paul Johnson"/>
+            <column name="email" value="paul.johnson@example.com"/>
+            <column name="registration_number" value="REG0019"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Ivy Wright"/>
+            <column name="email" value="ivy.wright@example.com"/>
+            <column name="registration_number" value="REG0020"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Olivia Hall"/>
+            <column name="email" value="olivia.hall@example.com"/>
+            <column name="registration_number" value="REG0021"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Nathan Wright"/>
+            <column name="email" value="nathan.wright@example.com"/>
+            <column name="registration_number" value="REG0022"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Hugo Harris"/>
+            <column name="email" value="hugo.harris@example.com"/>
+            <column name="registration_number" value="REG0023"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Opal Thompson"/>
+            <column name="email" value="opal.thompson@example.com"/>
+            <column name="registration_number" value="REG0024"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="James Jackson"/>
+            <column name="email" value="james.jackson@example.com"/>
+            <column name="registration_number" value="REG0025"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Noah Clark"/>
+            <column name="email" value="noah.clark@example.com"/>
+            <column name="registration_number" value="REG0026"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Steve Garcia"/>
+            <column name="email" value="steve.garcia@example.com"/>
+            <column name="registration_number" value="REG0027"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Ursula Clark"/>
+            <column name="email" value="ursula.clark@example.com"/>
+            <column name="registration_number" value="REG0028"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Olivia Thompson"/>
+            <column name="email" value="olivia.thompson@example.com"/>
+            <column name="registration_number" value="REG0029"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Gina Scott"/>
+            <column name="email" value="gina.scott@example.com"/>
+            <column name="registration_number" value="REG0030"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Leo Robinson"/>
+            <column name="email" value="leo.robinson@example.com"/>
+            <column name="registration_number" value="REG0031"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Wendy Lee"/>
+            <column name="email" value="wendy.lee@example.com"/>
+            <column name="registration_number" value="REG0032"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Sara Jackson"/>
+            <column name="email" value="sara.jackson@example.com"/>
+            <column name="registration_number" value="REG0033"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Ivy Allen"/>
+            <column name="email" value="ivy.allen@example.com"/>
+            <column name="registration_number" value="REG0034"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Alice Lee"/>
+            <column name="email" value="alice.lee@example.com"/>
+            <column name="registration_number" value="REG0035"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Liam Martin"/>
+            <column name="email" value="liam.martin@example.com"/>
+            <column name="registration_number" value="REG0036"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Willow Clark"/>
+            <column name="email" value="willow.clark@example.com"/>
+            <column name="registration_number" value="REG0037"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="James King"/>
+            <column name="email" value="james.king@example.com"/>
+            <column name="registration_number" value="REG0038"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Tom Harris"/>
+            <column name="email" value="tom.harris@example.com"/>
+            <column name="registration_number" value="REG0039"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Brian King"/>
+            <column name="email" value="brian.king@example.com"/>
+            <column name="registration_number" value="REG0040"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Brian Lewis"/>
+            <column name="email" value="brian.lewis@example.com"/>
+            <column name="registration_number" value="REG0041"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Zane Rodriguez"/>
+            <column name="email" value="zane.rodriguez@example.com"/>
+            <column name="registration_number" value="REG0042"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Rachel Allen"/>
+            <column name="email" value="rachel.allen@example.com"/>
+            <column name="registration_number" value="REG0043"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Yara Lewis"/>
+            <column name="email" value="yara.lewis@example.com"/>
+            <column name="registration_number" value="REG0044"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Mona Thomas"/>
+            <column name="email" value="mona.thomas@example.com"/>
+            <column name="registration_number" value="REG0045"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Willow Taylor"/>
+            <column name="email" value="willow.taylor@example.com"/>
+            <column name="registration_number" value="REG0046"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Mona Lee"/>
+            <column name="email" value="mona.lee@example.com"/>
+            <column name="registration_number" value="REG0047"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Ivy Martinez"/>
+            <column name="email" value="ivy.martinez@example.com"/>
+            <column name="registration_number" value="REG0048"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Leo Lee"/>
+            <column name="email" value="leo.lee@example.com"/>
+            <column name="registration_number" value="REG0049"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Grace Anderson"/>
+            <column name="email" value="grace.anderson@example.com"/>
+            <column name="registration_number" value="REG0050"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Hugo Martin"/>
+            <column name="email" value="hugo.martin@example.com"/>
+            <column name="registration_number" value="REG0051"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Wendy Johnson"/>
+            <column name="email" value="wendy.johnson@example.com"/>
+            <column name="registration_number" value="REG0052"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Uma Hall"/>
+            <column name="email" value="uma.hall@example.com"/>
+            <column name="registration_number" value="REG0053"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Xenia Scott"/>
+            <column name="email" value="xenia.scott@example.com"/>
+            <column name="registration_number" value="REG0054"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Emma Harris"/>
+            <column name="email" value="emma.harris@example.com"/>
+            <column name="registration_number" value="REG0055"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Paul King"/>
+            <column name="email" value="paul.king@example.com"/>
+            <column name="registration_number" value="REG0056"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Ursula Garcia"/>
+            <column name="email" value="ursula.garcia@example.com"/>
+            <column name="registration_number" value="REG0057"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Tom Lee"/>
+            <column name="email" value="tom.lee@example.com"/>
+            <column name="registration_number" value="REG0058"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Quinn Smith"/>
+            <column name="email" value="quinn.smith@example.com"/>
+            <column name="registration_number" value="REG0059"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Yusuf Walker"/>
+            <column name="email" value="yusuf.walker@example.com"/>
+            <column name="registration_number" value="REG0060"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Emma Walker"/>
+            <column name="email" value="emma.walker@example.com"/>
+            <column name="registration_number" value="REG0061"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Xander Brown"/>
+            <column name="email" value="xander.brown@example.com"/>
+            <column name="registration_number" value="REG0062"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Sara Lee"/>
+            <column name="email" value="sara.lee@example.com"/>
+            <column name="registration_number" value="REG0063"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Frank Jackson"/>
+            <column name="email" value="frank.jackson@example.com"/>
+            <column name="registration_number" value="REG0064"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Victor Martin"/>
+            <column name="email" value="victor.martin@example.com"/>
+            <column name="registration_number" value="REG0065"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Liam Allen"/>
+            <column name="email" value="liam.allen@example.com"/>
+            <column name="registration_number" value="REG0066"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Wendy Martin"/>
+            <column name="email" value="wendy.martin@example.com"/>
+            <column name="registration_number" value="REG0067"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="David Hall"/>
+            <column name="email" value="david.hall@example.com"/>
+            <column name="registration_number" value="REG0068"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Jack Johnson"/>
+            <column name="email" value="jack.johnson@example.com"/>
+            <column name="registration_number" value="REG0069"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Frank King"/>
+            <column name="email" value="frank.king@example.com"/>
+            <column name="registration_number" value="REG0070"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Rachel Thomas"/>
+            <column name="email" value="rachel.thomas@example.com"/>
+            <column name="registration_number" value="REG0071"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Tina Martin"/>
+            <column name="email" value="tina.martin@example.com"/>
+            <column name="registration_number" value="REG0072"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Henry Lee"/>
+            <column name="email" value="henry.lee@example.com"/>
+            <column name="registration_number" value="REG0073"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Yusuf Young"/>
+            <column name="email" value="yusuf.young@example.com"/>
+            <column name="registration_number" value="REG0074"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Hugo Lewis"/>
+            <column name="email" value="hugo.lewis@example.com"/>
+            <column name="registration_number" value="REG0075"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Cathy Rodriguez"/>
+            <column name="email" value="cathy.rodriguez@example.com"/>
+            <column name="registration_number" value="REG0076"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Isla Lewis"/>
+            <column name="email" value="isla.lewis@example.com"/>
+            <column name="registration_number" value="REG0077"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Felix Lee"/>
+            <column name="email" value="felix.lee@example.com"/>
+            <column name="registration_number" value="REG0078"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Henry Garcia"/>
+            <column name="email" value="henry.garcia@example.com"/>
+            <column name="registration_number" value="REG0079"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Grace Martinez"/>
+            <column name="email" value="grace.martinez@example.com"/>
+            <column name="registration_number" value="REG0080"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Henry Smith"/>
+            <column name="email" value="henry.smith@example.com"/>
+            <column name="registration_number" value="REG0081"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Olivia Young"/>
+            <column name="email" value="olivia.young@example.com"/>
+            <column name="registration_number" value="REG0082"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Zane Brown"/>
+            <column name="email" value="zane.brown@example.com"/>
+            <column name="registration_number" value="REG0083"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Grace Thomas"/>
+            <column name="email" value="grace.thomas@example.com"/>
+            <column name="registration_number" value="REG0084"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Willow Thomas"/>
+            <column name="email" value="willow.thomas@example.com"/>
+            <column name="registration_number" value="REG0085"/>
+            <column name="person_type" value="CUSTOMER"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Willow Anderson"/>
+            <column name="email" value="willow.anderson@example.com"/>
+            <column name="registration_number" value="REG0086"/>
+            <column name="person_type" value="DELIVERYMAN"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Xenia Martinez"/>
+            <column name="email" value="xenia.martinez@example.com"/>
+            <column name="registration_number" value="REG0087"/>
+            <column name="person_type" value="DELIVERYMAN"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Mira Thompson"/>
+            <column name="email" value="mira.thompson@example.com"/>
+            <column name="registration_number" value="REG0088"/>
+            <column name="person_type" value="DELIVERYMAN"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Brian Allen"/>
+            <column name="email" value="brian.allen@example.com"/>
+            <column name="registration_number" value="REG0089"/>
+            <column name="person_type" value="DELIVERYMAN"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Paul Anderson"/>
+            <column name="email" value="paul.anderson@example.com"/>
+            <column name="registration_number" value="REG0090"/>
+            <column name="person_type" value="DELIVERYMAN"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Kara Taylor"/>
+            <column name="email" value="kara.taylor@example.com"/>
+            <column name="registration_number" value="REG0091"/>
+            <column name="person_type" value="DELIVERYMAN"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="David Allen"/>
+            <column name="email" value="david.allen@example.com"/>
+            <column name="registration_number" value="REG0092"/>
+            <column name="person_type" value="DELIVERYMAN"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Quinn Johnson"/>
+            <column name="email" value="quinn.johnson@example.com"/>
+            <column name="registration_number" value="REG0093"/>
+            <column name="person_type" value="DELIVERYMAN"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Quinn Martin"/>
+            <column name="email" value="quinn.martin@example.com"/>
+            <column name="registration_number" value="REG0094"/>
+            <column name="person_type" value="DELIVERYMAN"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Victor Wright"/>
+            <column name="email" value="victor.wright@example.com"/>
+            <column name="registration_number" value="REG0095"/>
+            <column name="person_type" value="DELIVERYMAN"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Uma Allen"/>
+            <column name="email" value="uma.allen@example.com"/>
+            <column name="registration_number" value="REG0096"/>
+            <column name="person_type" value="DELIVERYMAN"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Yara Clark"/>
+            <column name="email" value="yara.clark@example.com"/>
+            <column name="registration_number" value="REG0097"/>
+            <column name="person_type" value="DELIVERYMAN"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Tina Thomas"/>
+            <column name="email" value="tina.thomas@example.com"/>
+            <column name="registration_number" value="REG0098"/>
+            <column name="person_type" value="DELIVERYMAN"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Liam White"/>
+            <column name="email" value="liam.white@example.com"/>
+            <column name="registration_number" value="REG0099"/>
+            <column name="person_type" value="DELIVERYMAN"/>
+        </insert>
+        <insert tableName="person">
+            <column name="name" value="Leo Lewis"/>
+            <column name="email" value="leo.lewis@example.com"/>
+            <column name="registration_number" value="REG0100"/>
+            <column name="person_type" value="DELIVERYMAN"/>
+        </insert>
+    </changeSet>
+</databaseChangeLog>
