@@ -12,7 +12,7 @@
                 SELECT COUNT(*) FROM person
             </sqlCheck>
         </preConditions>
-        <comment>Insert 100 dummy Person records - 85 CUSTOMERS, 15 DELIVERYMAN</comment>
+        <comment>Insert 100 dummy Person records - 85 CUSTOMERS, 15 DELIVERY_MAN</comment>
         <insert tableName="person">
             <column name="name" value="Zane Johnson"/>
             <column name="email" value="zane.johnson@example.com"/>
@@ -527,91 +527,91 @@
             <column name="name" value="Willow Anderson"/>
             <column name="email" value="willow.anderson@example.com"/>
             <column name="registration_number" value="REG0086"/>
-            <column name="person_type" value="DELIVERYMAN"/>
+            <column name="person_type" value="DELIVERY_MAN"/>
         </insert>
         <insert tableName="person">
             <column name="name" value="Xenia Martinez"/>
             <column name="email" value="xenia.martinez@example.com"/>
             <column name="registration_number" value="REG0087"/>
-            <column name="person_type" value="DELIVERYMAN"/>
+            <column name="person_type" value="DELIVERY_MAN"/>
         </insert>
         <insert tableName="person">
             <column name="name" value="Mira Thompson"/>
             <column name="email" value="mira.thompson@example.com"/>
             <column name="registration_number" value="REG0088"/>
-            <column name="person_type" value="DELIVERYMAN"/>
+            <column name="person_type" value="DELIVERY_MAN"/>
         </insert>
         <insert tableName="person">
             <column name="name" value="Brian Allen"/>
             <column name="email" value="brian.allen@example.com"/>
             <column name="registration_number" value="REG0089"/>
-            <column name="person_type" value="DELIVERYMAN"/>
+            <column name="person_type" value="DELIVERY_MAN"/>
         </insert>
         <insert tableName="person">
             <column name="name" value="Paul Anderson"/>
             <column name="email" value="paul.anderson@example.com"/>
             <column name="registration_number" value="REG0090"/>
-            <column name="person_type" value="DELIVERYMAN"/>
+            <column name="person_type" value="DELIVERY_MAN"/>
         </insert>
         <insert tableName="person">
             <column name="name" value="Kara Taylor"/>
             <column name="email" value="kara.taylor@example.com"/>
             <column name="registration_number" value="REG0091"/>
-            <column name="person_type" value="DELIVERYMAN"/>
+            <column name="person_type" value="DELIVERY_MAN"/>
         </insert>
         <insert tableName="person">
             <column name="name" value="David Allen"/>
             <column name="email" value="david.allen@example.com"/>
             <column name="registration_number" value="REG0092"/>
-            <column name="person_type" value="DELIVERYMAN"/>
+            <column name="person_type" value="DELIVERY_MAN"/>
         </insert>
         <insert tableName="person">
             <column name="name" value="Quinn Johnson"/>
             <column name="email" value="quinn.johnson@example.com"/>
             <column name="registration_number" value="REG0093"/>
-            <column name="person_type" value="DELIVERYMAN"/>
+            <column name="person_type" value="DELIVERY_MAN"/>
         </insert>
         <insert tableName="person">
             <column name="name" value="Quinn Martin"/>
             <column name="email" value="quinn.martin@example.com"/>
             <column name="registration_number" value="REG0094"/>
-            <column name="person_type" value="DELIVERYMAN"/>
+            <column name="person_type" value="DELIVERY_MAN"/>
         </insert>
         <insert tableName="person">
             <column name="name" value="Victor Wright"/>
             <column name="email" value="victor.wright@example.com"/>
             <column name="registration_number" value="REG0095"/>
-            <column name="person_type" value="DELIVERYMAN"/>
+            <column name="person_type" value="DELIVERY_MAN"/>
         </insert>
         <insert tableName="person">
             <column name="name" value="Uma Allen"/>
             <column name="email" value="uma.allen@example.com"/>
             <column name="registration_number" value="REG0096"/>
-            <column name="person_type" value="DELIVERYMAN"/>
+            <column name="person_type" value="DELIVERY_MAN"/>
         </insert>
         <insert tableName="person">
             <column name="name" value="Yara Clark"/>
             <column name="email" value="yara.clark@example.com"/>
             <column name="registration_number" value="REG0097"/>
-            <column name="person_type" value="DELIVERYMAN"/>
+            <column name="person_type" value="DELIVERY_MAN"/>
         </insert>
         <insert tableName="person">
             <column name="name" value="Tina Thomas"/>
             <column name="email" value="tina.thomas@example.com"/>
             <column name="registration_number" value="REG0098"/>
-            <column name="person_type" value="DELIVERYMAN"/>
+            <column name="person_type" value="DELIVERY_MAN"/>
         </insert>
         <insert tableName="person">
             <column name="name" value="Liam White"/>
             <column name="email" value="liam.white@example.com"/>
             <column name="registration_number" value="REG0099"/>
-            <column name="person_type" value="DELIVERYMAN"/>
+            <column name="person_type" value="DELIVERY_MAN"/>
         </insert>
         <insert tableName="person">
             <column name="name" value="Leo Lewis"/>
             <column name="email" value="leo.lewis@example.com"/>
             <column name="registration_number" value="REG0100"/>
-            <column name="person_type" value="DELIVERYMAN"/>
+            <column name="person_type" value="DELIVERY_MAN"/>
         </insert>
     </changeSet>
 </databaseChangeLog>
