@@ -37,12 +37,6 @@ public class Delivery implements Serializable{
   @Column(name = "distance")
   Double distance;
 
-  @Positive
-  @NotNull
-  @Column(name = "price")
-  Double price;
-
-  @Positive
   @NotNull
   @Column(name = "commission")
   Double commission;
@@ -51,9 +45,10 @@ public class Delivery implements Serializable{
   @JoinColumn(name = "delivery_man_id", referencedColumnName = "id")
   Person deliveryMan;
 
+  @NotNull
   @ManyToOne
-  @JoinColumn(name = "customer_id", referencedColumnName = "id")
-  Person customer;
+  @JoinColumn(name = "order_id", referencedColumnName = "id")
+  Order order;
 
   public Long getId() {
     return id;
@@ -87,14 +82,6 @@ public class Delivery implements Serializable{
     this.distance = distance;
   }
 
-  public Double getPrice() {
-    return price;
-  }
-
-  public void setPrice(Double price) {
-    this.price = price;
-  }
-
   public Double getCommission() {
     return commission;
   }
@@ -111,28 +98,28 @@ public class Delivery implements Serializable{
     this.deliveryMan = deliveryMan;
   }
 
-  public Person getCustomer() {
-    return customer;
+  public Order getOrder() {
+    return order;
   }
 
-  public void setCustomer(Person customer) {
-    this.customer = customer;
+  public void setOrder(Order order) {
+    this.order = order;
   }
 
   @Override
   public boolean equals(Object o) {
     if (o == null || getClass() != o.getClass()) return false;
     Delivery delivery = (Delivery) o;
-    return Objects.equals(id, delivery.id) && Objects.equals(startTime, delivery.startTime) && Objects.equals(endTime, delivery.endTime) && Objects.equals(distance, delivery.distance) && Objects.equals(price, delivery.price) && Objects.equals(commission, delivery.commission) && Objects.equals(deliveryMan, delivery.deliveryMan) && Objects.equals(customer, delivery.customer);
+    return Objects.equals(id, delivery.id) && Objects.equals(startTime, delivery.startTime) && Objects.equals(endTime, delivery.endTime) && Objects.equals(distance, delivery.distance) && Objects.equals(commission, delivery.commission) && Objects.equals(deliveryMan, delivery.deliveryMan) && Objects.equals(order, delivery.order);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, startTime, endTime, distance, price, commission, deliveryMan, customer);
+    return Objects.hash(id, startTime, endTime, distance, commission, deliveryMan, order);
   }
 
   @Override
     public String toString() {
-        return "Delivery [id=" + id + ", startTime=" + startTime + ", endTime=" + endTime + ", distance=" + distance + ", price=" + price + ", commission=" + commission + ", deliveryMan=" + deliveryMan + ", customer=" + customer + "]";
+        return "Delivery [id=" + id + ", startTime=" + startTime + ", endTime=" + endTime + ", orderId=" + order.getId() + ", distance=" + distance + ", commission=" + commission + ", deliveryMan=" + deliveryMan + "]";
     }
 }

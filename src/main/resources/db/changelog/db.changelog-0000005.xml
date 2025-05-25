@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.24.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+    <changeSet id="1748084183968-2_delete_customer_id_column_from_delivery_table" author="yll">
+        <dropForeignKeyConstraint baseTableName="delivery" constraintName="fk_address_person_customer"/>
+        <dropColumn columnName="price" tableName="delivery"/>
+        <dropColumn columnName="customer_id" tableName="delivery"/>
+    </changeSet>
+    <changeSet id="1748084183968-1_add_order_id_column_to_delivery_table" author="yll">
+        <addColumn tableName="delivery">
+            <column name="order_id" type="BIGINT"/>
+        </addColumn>
+
+        <addNotNullConstraint columnName="order_id" tableName="delivery"/>
+
+        <addForeignKeyConstraint baseColumnNames="order_id" baseTableName="delivery"
+                                 constraintName="FK_DELIVERY_ON_ORDER" referencedColumnNames="id"
+                                 referencedTableName="order"/>
+    </changeSet>
+
+</databaseChangeLog>
