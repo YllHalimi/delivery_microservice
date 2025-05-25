@@ -9,5 +9,5 @@ public interface OrderService {
 
     Order createOrder(Long customerId, String name, Double price);
 
-    List<Order> getOrdersByStautus(OrderStatus status);
+    List<Order> getOrdersByStatus(OrderStatus status);
 }

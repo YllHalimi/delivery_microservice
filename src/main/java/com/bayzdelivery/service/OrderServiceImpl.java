@@ -53,7 +53,7 @@ public class OrderServiceImpl implements OrderService {
     }
 
     @Override
-    public List<Order> getOrdersByStautus(OrderStatus status) {
+    public List<Order> getOrdersByStatus(OrderStatus status) {
         List<Order> orders;
         if (status == OrderStatus.N_A) {
             orders = (List<Order>) orderRepository.findAll();
