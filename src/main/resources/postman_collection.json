@@ -1,0 +1,808 @@
+{
+	"info": {
+		"_postman_id": "e251961e-28f1-416c-8a8a-61753177cf2f",
+		"name": "Bayz Delivery API",
+		"description": "API documentation for Bayz Delivery service",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "45279583",
+		"_collection_link": "https://testhalimi.postman.co/workspace/Test-Halimi's-Workspace~a2fe67b2-e3a0-4623-84ac-ab07279a8efa/collection/45279583-e251961e-28f1-416c-8a8a-61753177cf2f?action=share&source=collection_link&creator=45279583"
+	},
+	"item": [
+		{
+			"name": "persons",
+			"item": [
+				{
+					"name": "{person-id}",
+					"item": [
+						{
+							"name": "Get person by ID",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/persons/:person-id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"persons",
+										":person-id"
+									],
+									"variable": [
+										{
+											"key": "person-id",
+											"value": "1",
+											"description": "(Required) "
+										}
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "Person found",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/persons/:person-id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"persons",
+												":person-id"
+											],
+											"variable": [
+												{
+													"key": "person-id"
+												}
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n  \"id\": \"<integer>\",\n  \"name\": \"<string>\",\n  \"email\": \"<string>\",\n  \"registrationNumber\": \"<string>\",\n  \"personType\": \"DELIVERY_MAN\"\n}"
+								},
+								{
+									"name": "Person not found",
+									"originalRequest": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{baseUrl}}/persons/:person-id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"persons",
+												":person-id"
+											],
+											"variable": [
+												{
+													"key": "person-id"
+												}
+											]
+										}
+									},
+									"status": "Not Found",
+									"code": 404,
+									"_postman_previewlanguage": "text",
+									"header": [],
+									"cookie": [],
+									"body": ""
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "Register a new person",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"isa jones\",\n  \"email\": \"isa.jones@example.com\",\n  \"registrationNumber\": \"REG12345146\",\n  \"personType\": \"DELIVERY_MAN\"\n}",
+							"options": {
+								"raw": {
+									"headerFamily": "json",
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/persons",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"persons"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Person created",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"id\": \"<integer>\",\n  \"name\": \"<string>\",\n  \"email\": \"<string>\",\n  \"registrationNumber\": \"<string>\",\n  \"personType\": \"DELIVERY_MAN\"\n}",
+									"options": {
+										"raw": {
+											"headerFamily": "json",
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/persons",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"persons"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"id\": \"<integer>\",\n  \"name\": \"<string>\",\n  \"email\": \"<string>\",\n  \"registrationNumber\": \"<string>\",\n  \"personType\": \"DELIVERY_MAN\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Get all persons",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/persons",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"persons"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "List of persons",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/persons",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"persons"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "[\n  {\n    \"id\": \"<integer>\",\n    \"name\": \"<string>\",\n    \"email\": \"<string>\",\n    \"registrationNumber\": \"<string>\",\n    \"personType\": \"CUSTOMER\"\n  },\n  {\n    \"id\": \"<integer>\",\n    \"name\": \"<string>\",\n    \"email\": \"<string>\",\n    \"registrationNumber\": \"<string>\",\n    \"personType\": \"CUSTOMER\"\n  }\n]"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "orders",
+			"item": [
+				{
+					"name": "Create a new order",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"customerId\": 1,\n  \"name\": \"chicken\",\n  \"price\": \"11.50\"\n}",
+							"options": {
+								"raw": {
+									"headerFamily": "json",
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/orders",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"orders"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Order created",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"customerId\": \"<integer>\",\n  \"name\": \"<string>\",\n  \"price\": \"<double>\"\n}",
+									"options": {
+										"raw": {
+											"headerFamily": "json",
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/orders",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"orders"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"id\": \"<integer>\",\n  \"name\": \"<string>\",\n  \"price\": \"<double>\",\n  \"customer\": {\n    \"id\": \"<integer>\",\n    \"name\": \"<string>\",\n    \"email\": \"<string>\",\n    \"registrationNumber\": \"<string>\",\n    \"personType\": \"CUSTOMER\"\n  },\n  \"orderTime\": \"<dateTime>\",\n  \"orderStatus\": \"CREATED\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Get orders by status",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "status",
+									"value": "delivered",
+									"type": "text"
+								},
+								{
+									"key": "size",
+									"value": "3",
+									"type": "text"
+								},
+								{
+									"key": "page",
+									"value": "0",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/orders",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"orders"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Page of orders",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/orders?status=DELIVERED",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"orders"
+									],
+									"query": [
+										{
+											"key": "status",
+											"value": "DELIVERED"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{}"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "deliveries",
+			"item": [
+				{
+					"name": "pick",
+					"item": [
+						{
+							"name": "Pick and create delivery",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"deliveryManId\": 16,\n    \"orderId\":1,\n    \"distance\": 12.5,\n    \"startTime\": \"2025-05-21T10:30:00Z\" \n}",
+									"options": {
+										"raw": {
+											"headerFamily": "json",
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/deliveries/pick",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"deliveries",
+										"pick"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "Delivery started",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n  \"deliveryManId\": \"<integer>\",\n  \"orderId\": \"<integer>\",\n  \"distance\": \"<double>\",\n  \"startTime\": \"<dateTime>\"\n}",
+											"options": {
+												"raw": {
+													"headerFamily": "json",
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/deliveries/pick",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"deliveries",
+												"pick"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n  \"id\": \"<integer>\",\n  \"startTime\": \"<dateTime>\",\n  \"endTime\": \"<dateTime>\",\n  \"distance\": \"<double>\",\n  \"commission\": \"<double>\",\n  \"deliveryMan\": {\n    \"id\": \"<integer>\",\n    \"name\": \"<string>\",\n    \"email\": \"<string>\",\n    \"registrationNumber\": \"<string>\",\n    \"personType\": \"CUSTOMER\"\n  },\n  \"order\": {\n    \"id\": \"<integer>\",\n    \"name\": \"<string>\",\n    \"price\": \"<double>\",\n    \"customer\": {\n      \"id\": \"<integer>\",\n      \"name\": \"<string>\",\n      \"email\": \"<string>\",\n      \"registrationNumber\": \"<string>\",\n      \"personType\": \"CUSTOMER\"\n    },\n    \"orderTime\": \"<dateTime>\",\n    \"orderStatus\": \"CREATED\"\n  }\n}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "complete",
+					"item": [
+						{
+							"name": "Complete a delivery",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"deliveryManId\": 2,\n    \"orderId\":1\n}",
+									"options": {
+										"raw": {
+											"headerFamily": "json",
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/deliveries/complete",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"deliveries",
+										"complete"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "Delivery completed",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n  \"deliveryManId\": \"<integer>\",\n  \"orderId\": \"<integer>\"\n}",
+											"options": {
+												"raw": {
+													"headerFamily": "json",
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/deliveries/complete",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"deliveries",
+												"complete"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n  \"id\": \"<integer>\",\n  \"startTime\": \"<dateTime>\",\n  \"endTime\": \"<dateTime>\",\n  \"distance\": \"<double>\",\n  \"commission\": \"<double>\",\n  \"deliveryMan\": {\n    \"id\": \"<integer>\",\n    \"name\": \"<string>\",\n    \"email\": \"<string>\",\n    \"registrationNumber\": \"<string>\",\n    \"personType\": \"CUSTOMER\"\n  },\n  \"order\": {\n    \"id\": \"<integer>\",\n    \"name\": \"<string>\",\n    \"price\": \"<double>\",\n    \"customer\": {\n      \"id\": \"<integer>\",\n      \"name\": \"<string>\",\n      \"email\": \"<string>\",\n      \"registrationNumber\": \"<string>\",\n      \"personType\": \"CUSTOMER\"\n    },\n    \"orderTime\": \"<dateTime>\",\n    \"orderStatus\": \"CREATED\"\n  }\n}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "{delivery-id}",
+					"item": [
+						{
+							"name": "Get delivery by ID",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/deliveries/:delivery-id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"deliveries",
+										":delivery-id"
+									],
+									"variable": [
+										{
+											"key": "delivery-id",
+											"value": "1",
+											"description": "(Required) "
+										}
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "Delivery found",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/deliveries/:delivery-id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"deliveries",
+												":delivery-id"
+											],
+											"variable": [
+												{
+													"key": "delivery-id"
+												}
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n  \"id\": \"<integer>\",\n  \"startTime\": \"<dateTime>\",\n  \"endTime\": \"<dateTime>\",\n  \"distance\": \"<double>\",\n  \"commission\": \"<double>\",\n  \"deliveryMan\": {\n    \"id\": \"<integer>\",\n    \"name\": \"<string>\",\n    \"email\": \"<string>\",\n    \"registrationNumber\": \"<string>\",\n    \"personType\": \"CUSTOMER\"\n  },\n  \"order\": {\n    \"id\": \"<integer>\",\n    \"name\": \"<string>\",\n    \"price\": \"<double>\",\n    \"customer\": {\n      \"id\": \"<integer>\",\n      \"name\": \"<string>\",\n      \"email\": \"<string>\",\n      \"registrationNumber\": \"<string>\",\n      \"personType\": \"CUSTOMER\"\n    },\n    \"orderTime\": \"<dateTime>\",\n    \"orderStatus\": \"CREATED\"\n  }\n}"
+								},
+								{
+									"name": "Delivery not found",
+									"originalRequest": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{baseUrl}}/deliveries/:delivery-id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"deliveries",
+												":delivery-id"
+											],
+											"variable": [
+												{
+													"key": "delivery-id"
+												}
+											]
+										}
+									},
+									"status": "Not Found",
+									"code": 404,
+									"_postman_previewlanguage": "text",
+									"header": [],
+									"cookie": [],
+									"body": ""
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "commission-overview",
+					"item": [
+						{
+							"name": "Get commission overview",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/deliveries/commission-overview?start-time=2025-05-25T00:00:00Z&end-time=2025-05-26T23:00:00Z",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"deliveries",
+										"commission-overview"
+									],
+									"query": [
+										{
+											"key": "start-time",
+											"value": "2025-05-25T00:00:00Z",
+											"description": "(Required) "
+										},
+										{
+											"key": "end-time",
+											"value": "2025-05-26T23:00:00Z",
+											"description": "(Required) "
+										}
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "Commission stats",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/deliveries/commission-overview?start-time=<dateTime>&end-time=<dateTime>",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"deliveries",
+												"commission-overview"
+											],
+											"query": [
+												{
+													"key": "start-time",
+													"value": "<dateTime>",
+													"description": "(Required) "
+												},
+												{
+													"key": "end-time",
+													"value": "<dateTime>",
+													"description": "(Required) "
+												}
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n  \"AverageCommissionOfAllDeliveryMans\": \"<number>\",\n  \"topDeliveryMans\": [\n    {\n      \"deliveryManID\": \"<integer>\",\n      \"deliveryCompletedNumber\": \"<integer>\",\n      \"deliveryManName\": \"<string>\",\n      \"totalCommission\": \"<number>\",\n      \"averageCommission\": \"<number>\"\n    },\n    {\n      \"deliveryManID\": \"<integer>\",\n      \"deliveryCompletedNumber\": \"<integer>\",\n      \"deliveryManName\": \"<string>\",\n      \"totalCommission\": \"<number>\",\n      \"averageCommission\": \"<number>\"\n    }\n  ]\n}"
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8081/api"
+		}
+	]
+}
