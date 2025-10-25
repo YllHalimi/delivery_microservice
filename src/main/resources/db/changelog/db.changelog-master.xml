@@ -11,4 +11,5 @@
   <include file="db/changelog/db.changelog-0000007.xml"/>
   <include file="db/changelog/db.changelog-0000008.xml"/>
   <include file="db/changelog/db.changelog-0000009.xml"/>
+  <include file="db/changelog/2025/10/25-01-changelog.xml"/>
 </databaseChangeLog>
